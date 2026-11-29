@@ -54,12 +54,17 @@ Prompts: `design_website`, `design_app_screen`, `review_design`.
 ## How each runner reaches it
 
 - Instinct agents (this runtime): operational now. Call the endpoint over
-  HTTPS (streamable HTTP, JSON-RPC) using the keyed URL from the vault item
-  through the recorded credential route: copy it into the sandbox with the
-  vault's write-file action for the call, delete it after, never print it or
-  put it in a report. Verified live 2026-11-28: initialize, tools/list,
-  prompts/list, search_designs, design_guide and component get_design all
-  work.
+  HTTPS (streamable HTTP, JSON-RPC) with the keyed URL. The key itself stays
+  in the owner's vault item; the recorded credential route is the vault's
+  write-file action (copy into the sandbox for the call, delete after, never
+  print it or put it in a report). Verified live 2026-11-28: initialize,
+  tools/list, prompts/list, search_designs, design_guide and component
+  get_design all work against the endpoint. Caveat: the live verification
+  used the key as originally supplied by the owner; the vault write-file
+  route itself had not been exercised yet at merge time (its first attempt
+  later that day required, and waited on, the user's sandbox-use approval).
+  Treat vault-route readiness as established only after one successful
+  write-file call.
 - Claude Code hosts (optional): this repo carries a project-scope `.mcp.json`
   at the repo root that builds the keyed URL from the environment variable
   `CONSTRUCT_DESIGN_KEY`; set it locally from the vault item, never inline the
