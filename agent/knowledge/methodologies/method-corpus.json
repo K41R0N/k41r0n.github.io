@@ -2,7 +2,7 @@
   "id": "method-corpus",
   "type": "registry",
   "title": "Method corpus registry",
-  "updated": "2026-11-25",
+  "updated": "2026-11-28",
   "canonical_for": "agent/knowledge/methodologies/method-sources.md (corpus index section)",
   "confidence_vocabulary": [
     "operator_reported",
@@ -887,6 +887,29 @@
         "cms lane",
         "site content write",
         "preview route"
+      ]
+    },
+    {
+      "id": "tool-construct-design-mcp",
+      "title": "Construct Design MCP (keyed design library)",
+      "area": "design",
+      "access": "public",
+      "location": "agent/knowledge/methodologies/construct-design-mcp.md",
+      "answers": "Which keyed MCP tool designs better websites, landing-page heroes, components and iPhone app screens, and where its install, credential route and security posture are documented",
+      "confidence": "confirmed",
+      "status": "current",
+      "verified": "2026-11-28",
+      "aliases": [
+        "construct design",
+        "design a website",
+        "website hero",
+        "landing page hero",
+        "design library",
+        "design a component",
+        "app screen design",
+        "slop scan",
+        "design a better website",
+        "design a landing page"
       ]
     }
   ]

@@ -273,6 +273,10 @@
     {
       "input": "which preview route is authorized for html output",
       "expected": "ops-authorized-access-routes"
+    },
+    {
+      "input": "his method for design a website hero with real craft",
+      "expected": "tool-construct-design-mcp"
     }
   ]
 }

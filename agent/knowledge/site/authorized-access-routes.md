@@ -28,6 +28,11 @@ sign-in.
 - **Site content writes:** the lanes in
   `knowledge/site/contribution-workflow.md` and the CMS write guard in
   `routines/protocols/PORTFOLIO-WRITE-GUARD-01.md`.
+- **Construct Design MCP (tobiadonadon.com):** keyed HTTPS endpoint, added at
+  his request on 2026-11-28. The keyed URL lives in his vault as the login
+  "Construct Design MCP key"; the repo's root `.mcp.json` references it only
+  through the `CONSTRUCT_DESIGN_KEY` environment variable. Usage:
+  `knowledge/methodologies/construct-design-mcp.md`.
 
 Secrets never enter this repo. Token labels, scope and rotation notes live in
 the private record, not here.
