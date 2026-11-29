@@ -57,14 +57,11 @@ Prompts: `design_website`, `design_app_screen`, `review_design`.
   HTTPS (streamable HTTP, JSON-RPC) with the keyed URL. The key itself stays
   in the owner's vault item; the recorded credential route is the vault's
   write-file action (copy into the sandbox for the call, delete after, never
-  print it or put it in a report). Verified live 2026-11-28: initialize,
-  tools/list, prompts/list, search_designs, design_guide and component
-  get_design all work against the endpoint. Caveat: the live verification
-  used the key as originally supplied by the owner; the vault write-file
-  route itself had not been exercised yet at merge time (its first attempt
-  later that day required, and waited on, the user's sandbox-use approval).
-  Treat vault-route readiness as established only after one successful
-  write-file call.
+  print it or put it in a report). Verified live 2026-11-28 through that
+  route: after the owner granted Always-allow on the vault item, the
+  write-file copy powered initialize, tools/list, prompts/list,
+  search_designs, design_guide and component get_design calls, all working.
+  The key was never printed, and the sandbox copy was deleted afterward.
 - Claude Code hosts (optional): this repo carries a project-scope `.mcp.json`
   at the repo root that builds the keyed URL from the environment variable
   `CONSTRUCT_DESIGN_KEY`; set it locally from the vault item, never inline the
