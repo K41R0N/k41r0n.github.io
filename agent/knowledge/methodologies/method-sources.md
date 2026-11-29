@@ -112,6 +112,7 @@ document or the recovery steps, and its cases live in
 | Copy framework originals (private) | private-map / locked | The review engine at source; drafting five-pass originals are locked client material - reconcile privately, never copy | paths in the private source map |
 | K41R0N/methods | retired | Nothing. Superseded by this repo's `agent/` on 2026-10-29; never route here | deletion is the owner's pending call |
 | Delivery routes (`../../AGENTS.md` section 5) | public | How outputs reach him: any HTML ships as a here.now page; generic experiments ship genericized; client-confidential or private source-bearing HTML is held (issue #35) | AGENTS.md section 5 |
+| Construct Design MCP (`construct-design-mcp.md`) | public doc; keyed credential in his vault, never in the repo | Which keyed MCP tool designs better websites, heroes, components and iPhone app screens; install, tools, test status and security posture | 1 doc + live MCP |
 
 ## Recovery contract: when routing fails
 

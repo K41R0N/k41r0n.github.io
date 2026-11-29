@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "construct-design": {
+      "type": "http",
+      "url": "https://www.tobiadonadon.com/api/mcp?key=${CONSTRUCT_DESIGN_KEY}"
+    }
+  }
+}
