@@ -291,6 +291,10 @@ def validate_receipt(r, step, s, b):
             need(any(match.group() in re.findall(number_rx,c['draft_quote']) and match.group() in re.findall(number_rx,c['source_quote']) for c in r.get('claims', [])), 'unmapped or changed numerical claim')
         for quoted in re.findall(r'[\"“]([^\"”\n]{16,})[\"”]', text(r['after']['path'])):
             need(any(quoted in c['draft_quote'] and quoted in c['source_quote'] for c in r.get('claims', [])), 'quotation lacks verbatim factual provenance')
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import fact_gate
+        gate=fact_gate.check(text(r['after']['path']), r.get('absence_claims', []), {k: text(checked(v)) for k, v in s['snapshot'].items() if k.startswith('input:facts:')})
+        need(not gate, 'source-silence gate: ' + '; '.join(gate))
     if step in ('creative','big-idea-review','ogilvy'):
         fields=[('lenses', LENSES), ('ogilvy', OGILVY)] if step=='creative' else [('ogilvy', OGILVY)]
         for key, names in fields:
@@ -414,7 +418,7 @@ def receipt_contract(step):
     if step=='orient':fields.update(construction_intent='{guiding_question,section_progression,source_use}: forward plan before prose; not metric targets',conflicts_resolved='boolean',input_applications='List of {input: packet input key, quote: exact input span, use: application}')
     if step=='big-idea':fields['big_idea']='1-15 words, verbatim in artifact'
     if step in ('facts','compliance','legal','data-accuracy','judge'):
-        fields.update(claim_inventory_complete='boolean',claims='List of {draft_quote, source: input:facts:N, source_quote, scope_and_caveat, verified_at: timezone-aware current verification time}. Do not fake retrieval. Offline-only evidence may require fail.',no_factual_claims_reason='Substantive reason only if claims truly absent')
+        fields.update(claim_inventory_complete='boolean',claims='List of {draft_quote, source: input:facts:N, source_quote, scope_and_caveat, verified_at: timezone-aware current verification time}. Do not fake retrieval. Offline-only evidence may require fail.',absence_claims='List of {draft_quote, source: input:facts:N, absence_terms: two or more terms for the idea in different words}; required for every sentence that says the source does not say, mention or address something; each term must be absent from that source text',no_factual_claims_reason='Substantive reason only if claims truly absent')
     if step=='creative':fields['lenses']='Object with exactly all five named lens keys and substantive values'
     if step in ('creative','big-idea-review','ogilvy'):fields['ogilvy']='Object with exactly all five Ogilvy question keys and substantive values'
     if step in ('structure','structure-review','page','positioning','clarity','subtract','verify-final','judge'):

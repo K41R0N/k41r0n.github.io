@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "decided_by": "owner, WhatsApp 2026-11-30 14:54-15:14 (-05) relayed by the main agent",
+  "ranking_source": "owner ranking, verbatim order",
+  "holdout": [],
+  "holdout_decision": "No holdouts: keep every piece visible, hide nothing (2026-11-30 15:13). The older holdout/ directory and the W08 holdout guard remain until a follow-up PR re-pins them; Devs and Hic Sunt Dracones are still there.",
+  "ai_pattern_check": "advisory sentence flags only (scripts/local/voice/pattern_flags.py), never proof",
+  "entries": [
+    {
+      "rank": 1,
+      "title": "Whole Earth Theory",
+      "role": "gold",
+      "path": "assets/voice-corpus/gold/whole-earth-theory.md",
+      "sha256": "ae6627abdd0a44b33fed8683e3c0c87a1dffb2eaeac3a341b890b32f0bf4148c",
+      "note": "publication date unconfirmed"
+    },
+    {
+      "rank": 2,
+      "title": "Hic Sunt Dracones",
+      "role": "gold",
+      "path": "assets/voice-corpus/holdout/2025-12-31-hic-sunt-dracones.md",
+      "sha256": "49709c42ddfda83d01d64fe79c1029a3adaa37e74ae8133c9aae84469035b3f0"
+    },
+    {
+      "rank": 3,
+      "title": "A Graveyard of Protocols",
+      "role": "gold",
+      "path": "assets/voice-corpus/gold/a-graveyard-of-protocols.md",
+      "sha256": "a50543841ed41bc0e951fd966d2d0f519c9e59d44af000d647ce32d86685c201"
+    },
+    {
+      "rank": 4,
+      "title": "Shadow Work",
+      "role": "gold",
+      "path": "assets/voice-corpus/raw/2026-09-20-shadow-work.md",
+      "sha256": "cd8a9ac5e8cca550d8a31eb66c65560acf6215021b28f935b9f8913fb11d6326"
+    },
+    {
+      "rank": 5,
+      "title": "BYOA",
+      "role": "gold",
+      "path": "assets/voice-corpus/gold/byoa-bring-your-own-algorithm.md",
+      "sha256": "7e8d0ee86c4dbcdac7c25a8c51ab35148e8bdf1a346ea43d1ec8b28467dad6bc"
+    },
+    {
+      "rank": 6,
+      "title": "Crypto Needs its Captcha Moment",
+      "role": "gold",
+      "path": "assets/voice-corpus/gold/crypto-needs-its-captcha-moment.md",
+      "sha256": "a7ddc94ed4291a7836a24ada153c066d8151eb301f6efad7c15c338034cc1ee2"
+    },
+    {
+      "rank": 7,
+      "title": "Anti/tech",
+      "role": "gold",
+      "path": "assets/voice-corpus/raw/2025-09-11-antitech.md",
+      "sha256": "e253b4a9e15f718d41d57423e7f7fb0698daf8b80d8f4cd13cd4cfff61d81203"
+    },
+    {
+      "rank": 8,
+      "title": "The Future Belongs to the Storytellers",
+      "role": "gold",
+      "path": "assets/voice-corpus/raw/2025-06-11-the-future-belongs-to-the-storytellers.md",
+      "sha256": "2e0073ca9c3c87dd8dc8a2c91145f221138e90143a6b55abb12c72f7f5e546b6"
+    },
+    {
+      "rank": 9,
+      "title": "We're not Getting Dumber",
+      "role": "gold",
+      "path": "assets/voice-corpus/raw/2025-06-17-were-not-getting-dumber.md",
+      "sha256": "af91f778a50d5ac47911503f453a50d438e4ae9d7f8e2a1d707e7b1a094b85a6"
+    },
+    {
+      "rank": 10,
+      "title": "De-Financializing Social Tokens",
+      "role": "gold-quality-only",
+      "path": "assets/voice-corpus/gold/de-financializing-social-tokens.md",
+      "sha256": "d3fb1aa09dda007ffa3c15efacfd57de1630168b8d5aa7a171bf8b4080ca482c",
+      "note": "co-written; use for quality, not as a voice sample"
+    },
+    {
+      "rank": null,
+      "title": "Contributor's Trilemma",
+      "role": "gold-unranked",
+      "path": "assets/voice-corpus/gold/contributors-trilemma.md",
+      "sha256": "4ec4cfb5195fa9371da3baa12d75092b8eb6cd4a022bac4c2c8d16973674add8",
+      "note": "quality piece, no rank"
+    },
+    {
+      "rank": null,
+      "title": "What's Your Erdos Number",
+      "role": "excluded",
+      "path": "assets/voice-corpus/gold/whats-your-erdos-number.md",
+      "sha256": "bd85cbd2031893dbf583e89921e7b0ce2af7940d23d66978fa0f89feb4d57fb4",
+      "note": "he read it back as GPT-aided; kept visible, not a gold sample"
+    },
+    {
+      "rank": null,
+      "title": "Our Utopia Doesn't Need Logos",
+      "role": "register-dont",
+      "path": "assets/voice-corpus/gold/our-utopia-doesn-t-need-logos.md",
+      "sha256": "84372c5837c437ea1c0af5026ded8e4206e91d9bb1d02877bdf51ce799659009",
+      "note": "register counter-example, not a gold sample"
+    }
+  ]
+}
