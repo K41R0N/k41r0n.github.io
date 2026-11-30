@@ -261,6 +261,11 @@ def validate_receipt(r, step, s, b):
     need(applied == set(required), f'missing required method applications: {sorted(set(required)-applied)}')
     development(r, step, s['snapshot'])
     if step == 'orient':
+        # Optional input: a piece plan from the editorial-structuring skill
+        # (Marketing harness, plugins/marketing-foundation/skills/editorial-structuring)
+        # can seed construction_intent: guiding_question <- plan promise,
+        # section_progression <- plan outline sections, source_use <- plan
+        # evidence notes. The step's requirements below are unchanged.
         plan=r.get('construction_intent',{})
         need(nonempty(plan.get('guiding_question')) and nonempty(plan.get('section_progression')) and nonempty(plan.get('source_use')), 'forward construction intent required before prose')
         used = set()
