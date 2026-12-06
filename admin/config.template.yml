@@ -14,6 +14,10 @@
 #   Hero · About      → content/about.md
 #   Home Sections     → content/home.json  (headings, labels, newsletter copy)
 #   Writing Links     → content/writing.json
+#   Now               → content/now.json
+#
+# Pages        → standalone pages
+#   About Page        → content/pages/about.md
 #
 # Theses       → content for home TOC rows + individual thesis detail pages
 #
@@ -190,6 +194,41 @@ collections:
                 name: url
                 widget: string
                 hint: "Full URL including https://"
+
+      # ---- Now block — dated status lines --------------------------------
+      - name: now
+        label: Now
+        file: content/now.json
+        fields:
+          - label: Last Updated
+            name: updated
+            widget: datetime
+            format: "YYYY-MM-DD"
+            hint: "Date the Now list was last reviewed."
+          - label: Lines
+            name: lines
+            widget: list
+            label_singular: Line
+            hint: >
+              Status lines shown in the Now section on the home page,
+              in order. Only the text renders on the site; source and
+              date are your own records of where the line came from.
+            fields:
+              - label: Text
+                name: text
+                widget: text
+                hint: "The line shown on the site."
+              - label: Source
+                name: source
+                widget: string
+                required: false
+                hint: "Where this line came from (record only — not rendered)."
+              - label: Date
+                name: date
+                widget: datetime
+                format: "YYYY-MM-DD"
+                required: false
+                hint: "Date of the item (record only — not rendered)."
 
   # ===========================================================================
   # BLOG
@@ -419,6 +458,32 @@ collections:
         hint: "Full project documentation or summary."
 
   # ===========================================================================
+  # PAGES
+  # Standalone pages outside the home/theses/projects flow
+  # ===========================================================================
+  - name: pages
+    label: Pages
+    files:
+
+      - name: about_page
+        label: About Page
+        file: content/pages/about.md
+        preview_path: 'about'
+        fields:
+          - label: Title
+            name: title
+            widget: string
+            hint: "Page title — browser tab and SEO."
+          - label: Description
+            name: description
+            widget: text
+            hint: "One-sentence summary — SEO meta description."
+          - label: Body
+            name: body
+            widget: markdown
+            hint: "Full page content."
+
+  # ===========================================================================
   # SETTINGS
   # Global config — appears on every page (home + all thesis pages)
   # ===========================================================================
@@ -436,6 +501,12 @@ collections:
             name: full_name
             widget: string
             hint: "Legal name — used in copyright and JSON-LD schema."
+
+          - label: "Author (full legal name)"
+            name: author
+            widget: string
+            required: false
+            hint: "Complete legal name including second surname — stored in site.json."
 
           - label: "Wordmark — Line 1"
             name: wordmark_line1
