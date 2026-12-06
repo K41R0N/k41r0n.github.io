@@ -17,5 +17,13 @@
   "thesis_next_label": "Next",
   "footer_text": "Made with Love",
   "substack_embed": "https://k41r0n.substack.com/embed",
-  "author": "Alejandro Arango Giraldo"
+  "author": "Alejandro Arango Giraldo",
+  "footer_about_label": "About",
+  "blog_page_title": "Writing",
+  "metric_label_instagram": "Instagram",
+  "metric_label_github": "GitHub",
+  "metric_label_substack": "Substack",
+  "metric_label_blog": "Blog",
+  "metric_label_projects": "Projects",
+  "llms_bio": "Alejandro Arango is a Creative Technologist and Martech Daylighter. Alias: K41R0N."
 }

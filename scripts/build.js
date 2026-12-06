@@ -117,7 +117,20 @@ function projectUrl(project) {
 function loadSettings() {
   const p = path.join(CONTENT, 'settings', 'site.json');
   if (!fs.existsSync(p)) { console.error('Missing content/settings/site.json'); process.exit(1); }
-  return JSON.parse(fs.readFileSync(p, 'utf-8'));
+  const data = JSON.parse(fs.readFileSync(p, 'utf-8'));
+  // Editable UI strings — defaults preserve the literals historically
+  // hardcoded below, so output is unchanged when site.json omits them.
+  return {
+    footer_about_label: 'About',
+    blog_page_title: 'Writing',
+    metric_label_instagram: 'Instagram',
+    metric_label_github: 'GitHub',
+    metric_label_substack: 'Substack',
+    metric_label_blog: 'Blog',
+    metric_label_projects: 'Projects',
+    llms_bio: `${data.full_name} is a Creative Technologist and Martech Daylighter. Alias: ${data.author_handle}.`,
+    ...data,
+  };
 }
 
 function loadAbout() {
@@ -417,19 +430,19 @@ function renderHomePage(settings, about, theses, projects, home, writing, posts)
   const metricsHtml = `
     <div class="live-metrics" aria-label="Social links">
       ${settings.instagram ? `<div>
-        <div class="metric-label">Instagram</div>
+        <div class="metric-label">${escHtml(settings.metric_label_instagram)}</div>
         <div class="metric-value"><a href="${escHtml(settings.instagram)}" target="_blank" rel="noopener">${escHtml(instagramHandle)}</a></div>
       </div>` : ''}
       ${settings.github ? `<div>
-        <div class="metric-label">GitHub</div>
+        <div class="metric-label">${escHtml(settings.metric_label_github)}</div>
         <div class="metric-value"><a href="${escHtml(settings.github)}" target="_blank" rel="noopener">${escHtml(settings.author_handle)}</a></div>
       </div>` : ''}
       ${settings.substack ? `<div>
-        <div class="metric-label">Substack</div>
+        <div class="metric-label">${escHtml(settings.metric_label_substack)}</div>
         <div class="metric-value"><a href="${escHtml(settings.substack)}" target="_blank" rel="noopener">${escHtml(settings.substack.replace('https://', ''))}</a></div>
       </div>` : ''}
       <div>
-        <div class="metric-label">Blog</div>
+        <div class="metric-label">${escHtml(settings.metric_label_blog)}</div>
         <div class="metric-value"><a href="/blog/">${escHtml(home.section_blog || 'Writing')} →</a></div>
       </div>
     </div>`;
@@ -585,7 +598,7 @@ ${projectItems}
       <div class="stars">· · ·</div>
       <div class="credits">
         <p>${escHtml(settings.tagline)}</p>
-        <p><a href="/about">About</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
+        <p><a href="/about">${escHtml(settings.footer_about_label)}</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
         <p class="disclaimer">&copy; ${year} ${escHtml(settings.full_name)}</p>
       </div>
       <div class="band"></div>
@@ -669,7 +682,7 @@ ${nextLink}
       <div class="stars">· · ·</div>
       <div class="credits">
         <p>${escHtml(settings.tagline)}</p>
-        <p><a href="/about">About</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
+        <p><a href="/about">${escHtml(settings.footer_about_label)}</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
         <p class="disclaimer">&copy; ${year} ${escHtml(settings.full_name)}</p>
       </div>
       <div class="band"></div>
@@ -758,7 +771,7 @@ ${items}
       <div class="stars">· · ·</div>
       <div class="credits">
         <p>${escHtml(settings.tagline)}</p>
-        <p><a href="/about">About</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
+        <p><a href="/about">${escHtml(settings.footer_about_label)}</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
         <p class="disclaimer">&copy; ${year} ${escHtml(settings.full_name)}</p>
       </div>
       <div class="band"></div>
@@ -778,7 +791,7 @@ function blogPostUrl(post) {
 }
 
 function renderBlogListing(settings, posts, home, activeTag = null) {
-  const title        = `Writing — ${settings.title}`;
+  const title        = `${settings.blog_page_title} — ${settings.title}`;
   const year         = new Date().getFullYear();
   const heading      = home.section_blog || 'Writing';
   const headingLabel = home.section_blog_label || 'articles';
@@ -788,19 +801,19 @@ function renderBlogListing(settings, posts, home, activeTag = null) {
   const metricsHtml = `
     <div class="live-metrics" aria-label="Social links">
       ${settings.instagram ? `<div>
-        <div class="metric-label">Instagram</div>
+        <div class="metric-label">${escHtml(settings.metric_label_instagram)}</div>
         <div class="metric-value"><a href="${escHtml(settings.instagram)}" target="_blank" rel="noopener">${escHtml(instagramHandle)}</a></div>
       </div>` : ''}
       ${settings.github ? `<div>
-        <div class="metric-label">GitHub</div>
+        <div class="metric-label">${escHtml(settings.metric_label_github)}</div>
         <div class="metric-value"><a href="${escHtml(settings.github)}" target="_blank" rel="noopener">${escHtml(settings.author_handle)}</a></div>
       </div>` : ''}
       ${settings.substack ? `<div>
-        <div class="metric-label">Substack</div>
+        <div class="metric-label">${escHtml(settings.metric_label_substack)}</div>
         <div class="metric-value"><a href="${escHtml(settings.substack)}" target="_blank" rel="noopener">${escHtml(settings.substack.replace('https://', ''))}</a></div>
       </div>` : ''}
       <div>
-        <div class="metric-label">Projects</div>
+        <div class="metric-label">${escHtml(settings.metric_label_projects)}</div>
         <div class="metric-value"><a href="/#projects">${escHtml(home.section_projects || 'Projects')} →</a></div>
       </div>
     </div>`;
@@ -908,7 +921,7 @@ function renderBlogListing(settings, posts, home, activeTag = null) {
       <div class="stars">· · ·</div>
       <div class="credits">
         <p>${escHtml(settings.tagline)}</p>
-        <p><a href="/about">About</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
+        <p><a href="/about">${escHtml(settings.footer_about_label)}</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
         <p class="disclaimer">&copy; ${year} ${escHtml(settings.full_name)}</p>
       </div>
       <div class="band"></div>
@@ -943,19 +956,19 @@ function renderBlogPost(post, settings) {
   const metricsHtml = `
     <div class="live-metrics" aria-label="Social links">
       ${settings.instagram ? `<div>
-        <div class="metric-label">Instagram</div>
+        <div class="metric-label">${escHtml(settings.metric_label_instagram)}</div>
         <div class="metric-value"><a href="${escHtml(settings.instagram)}" target="_blank" rel="noopener">${escHtml(instagramHandle)}</a></div>
       </div>` : ''}
       ${settings.github ? `<div>
-        <div class="metric-label">GitHub</div>
+        <div class="metric-label">${escHtml(settings.metric_label_github)}</div>
         <div class="metric-value"><a href="${escHtml(settings.github)}" target="_blank" rel="noopener">${escHtml(settings.author_handle)}</a></div>
       </div>` : ''}
       ${settings.substack ? `<div>
-        <div class="metric-label">Substack</div>
+        <div class="metric-label">${escHtml(settings.metric_label_substack)}</div>
         <div class="metric-value"><a href="${escHtml(settings.substack)}" target="_blank" rel="noopener">${escHtml(settings.substack.replace('https://', ''))}</a></div>
       </div>` : ''}
       <div>
-        <div class="metric-label">Projects</div>
+        <div class="metric-label">${escHtml(settings.metric_label_projects)}</div>
         <div class="metric-value"><a href="/#projects">Projects →</a></div>
       </div>
     </div>`;
@@ -1037,7 +1050,7 @@ function renderBlogPost(post, settings) {
       <div class="stars">· · ·</div>
       <div class="credits">
         <p>${escHtml(settings.tagline)}</p>
-        <p><a href="/about">About</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
+        <p><a href="/about">${escHtml(settings.footer_about_label)}</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
         <p class="disclaimer">&copy; ${year} ${escHtml(settings.full_name)}</p>
       </div>
       <div class="band"></div>
@@ -1102,7 +1115,7 @@ function renderAboutPage(page, settings) {
       <div class="stars">· · ·</div>
       <div class="credits">
         <p>${escHtml(settings.tagline)}</p>
-        <p><a href="/about">About</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
+        <p><a href="/about">${escHtml(settings.footer_about_label)}</a> &nbsp;·&nbsp; <a href="mailto:${escHtml(settings.email)}">${escHtml(settings.email)}</a></p>
         <p class="disclaimer">&copy; ${year} ${escHtml(settings.full_name)}</p>
       </div>
       <div class="band"></div>
@@ -1132,7 +1145,7 @@ function generateLlmsTxt(settings, theses, posts, projects) {
 
 ## About
 
-${settings.full_name} is a Creative Technologist and Martech Daylighter. Alias: ${settings.author_handle}.
+${settings.llms_bio}
 
 ## Theses
 
