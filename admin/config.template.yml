@@ -532,3 +532,51 @@ collections:
             widget: string
             required: false
             hint: "Substack embed iframe URL if used."
+
+          # ---- UI strings ---------------------------------------------------
+          - label: "Footer — About Link Text"
+            name: footer_about_label
+            widget: string
+            default: "About"
+            hint: "Text of the About link in the footer credits line on every page."
+
+          - label: "Blog — Browser Tab Title"
+            name: blog_page_title
+            widget: string
+            default: "Writing"
+            hint: "First part of the /blog/ browser tab title (shown as '<this> — <site title>')."
+
+          - label: "Metric Label — Instagram"
+            name: metric_label_instagram
+            widget: string
+            default: "Instagram"
+            hint: "Label above the Instagram link in the live-metrics grid."
+
+          - label: "Metric Label — GitHub"
+            name: metric_label_github
+            widget: string
+            default: "GitHub"
+            hint: "Label above the GitHub link in the live-metrics grid."
+
+          - label: "Metric Label — Substack"
+            name: metric_label_substack
+            widget: string
+            default: "Substack"
+            hint: "Label above the Substack link in the live-metrics grid."
+
+          - label: "Metric Label — Blog"
+            name: metric_label_blog
+            widget: string
+            default: "Blog"
+            hint: "Label above the Blog link in the live-metrics grid (home page)."
+
+          - label: "Metric Label — Projects"
+            name: metric_label_projects
+            widget: string
+            default: "Projects"
+            hint: "Label above the Projects link in the live-metrics grid (blog and project pages)."
+
+          - label: "llms.txt — Bio Line"
+            name: llms_bio
+            widget: text
+            hint: "One-line bio in llms.txt for AI crawlers. Plain text — it does not auto-update if your name or handle changes."
