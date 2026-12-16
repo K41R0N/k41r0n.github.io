@@ -184,7 +184,12 @@ source-role application evidence is still required, and judgment remains review 
 ### Construction and revision
 
 Orientation records a forward `construction_intent`: guiding question, section
-progression, and source use before prose work. Big idea, structure and subtraction
+progression, and source use before prose work. An optional piece plan from the
+editorial-structuring skill (Marketing harness,
+plugins/marketing-foundation/skills/editorial-structuring) can seed it:
+`guiding_question` from the plan promise, `section_progression` from the plan
+outline sections, `source_use` from the plan evidence notes. The orientation
+requirements are unchanged. Big idea, structure and subtraction
 record the realized current-artifact `construction`: section spans and new inference,
 selected hard joints with given/new/stress/relation, and why those joints were selected
 (or why none needs special planning). No sentence-count or cadence-target worksheet.
