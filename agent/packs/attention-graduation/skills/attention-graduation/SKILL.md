@@ -48,3 +48,5 @@ Log a correction in routines/learnings.md. Two repeats make a rule.
 
 ## References
 packs/attention-graduation/fixtures/
+
+- [Worked example: one weekly list review through D1–D5 (Spanish)](../../examples/README.md). An illustration, not a scored capability profile.
