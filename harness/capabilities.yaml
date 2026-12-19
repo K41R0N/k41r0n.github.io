@@ -1,0 +1,568 @@
+# harness/capabilities.yaml — the capability register (capabilities/v1), seeded by infrastructure-harness
+# scripts/local/foundry_check.py (M7, decision 2026-12-18-13). Each depth is what the evidence supports today;
+# raise one only with the evidence its gate names (proof.tests, proof.fixtures, proof.runs), and foundry_check
+# fails a claim above it. Group entries into fuller capabilities as the harness owner sees fit.
+schema: capabilities/v1
+harness: ''
+capabilities:
+- id: CAP-01
+  name: advice-answer
+  kind: skill
+  path: agent/packs/advice-answer/skills/advice-answer
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/advice-answer/skills/advice-answer
+    fixtures:
+    - agent/packs/advice-answer/evals/checks.py
+    - agent/packs/advice-answer/fixtures/aa2-too-long.expect
+    - agent/packs/advice-answer/fixtures/aa2-too-long.md
+    - agent/packs/advice-answer/fixtures/aa3-questions.expect
+    - agent/packs/advice-answer/fixtures/aa3-questions.md
+- id: CAP-02
+  name: ai-coaching
+  kind: skill
+  path: agent/packs/ai-coaching/skills/ai-coaching
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/ai-coaching/skills/ai-coaching
+    fixtures:
+    - agent/packs/ai-coaching/evals/checks.py
+    - agent/packs/ai-coaching/fixtures/bad-aid.expect
+    - agent/packs/ai-coaching/fixtures/bad-aid.md
+    - agent/packs/ai-coaching/fixtures/bad-kind.expect
+    - agent/packs/ai-coaching/fixtures/bad-kind.md
+- id: CAP-03
+  name: analytics-report-discipline
+  kind: skill
+  path: agent/packs/analytics-report-discipline/skills/analytics-report-discipline
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/analytics-report-discipline/skills/analytics-report-discipline
+    fixtures:
+    - agent/packs/analytics-report-discipline/evals/checks.py
+    - agent/packs/analytics-report-discipline/fixtures/action-unranked.expect
+    - agent/packs/analytics-report-discipline/fixtures/action-unranked.md
+    - agent/packs/analytics-report-discipline/fixtures/ar0-no-report.expect
+    - agent/packs/analytics-report-discipline/fixtures/ar0-no-report.md
+- id: CAP-04
+  name: asker-fit
+  kind: skill
+  path: agent/packs/asker-fit/skills/asker-fit
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/asker-fit/skills/asker-fit
+    fixtures:
+    - agent/packs/asker-fit/evals/checks.py
+    - agent/packs/asker-fit/fixtures/buzzword.expect
+    - agent/packs/asker-fit/fixtures/buzzword.md
+    - agent/packs/asker-fit/fixtures/good.expect
+    - agent/packs/asker-fit/fixtures/good.md
+- id: CAP-05
+  name: attention-graduation
+  kind: skill
+  path: agent/packs/attention-graduation/skills/attention-graduation
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/attention-graduation/skills/attention-graduation
+    fixtures:
+    - agent/packs/attention-graduation/evals/checks.py
+    - agent/packs/attention-graduation/fixtures/ag1-no-depth.expect
+    - agent/packs/attention-graduation/fixtures/ag1-no-depth.md
+    - agent/packs/attention-graduation/fixtures/ag2-no-mode.expect
+    - agent/packs/attention-graduation/fixtures/ag2-no-mode.md
+- id: CAP-06
+  name: audience-listening
+  kind: skill
+  path: agent/packs/audience-listening/skills/audience-listening
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/audience-listening/skills/audience-listening
+    fixtures:
+    - agent/packs/audience-listening/evals/checks.py
+    - agent/packs/audience-listening/fixtures/claim-no-source.expect
+    - agent/packs/audience-listening/fixtures/claim-no-source.md
+    - agent/packs/audience-listening/fixtures/engagement-no-read-time.expect
+    - agent/packs/audience-listening/fixtures/engagement-no-read-time.md
+- id: CAP-07
+  name: campaign-basics
+  kind: skill
+  path: agent/packs/campaign-basics/skills/campaign-basics
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/campaign-basics/skills/campaign-basics
+    fixtures:
+    - agent/packs/campaign-basics/evals/checks.py
+    - agent/packs/campaign-basics/fixtures/good.expect
+    - agent/packs/campaign-basics/fixtures/good.md
+    - agent/packs/campaign-basics/fixtures/jargon.expect
+    - agent/packs/campaign-basics/fixtures/jargon.md
+- id: CAP-08
+  name: clear-message
+  kind: skill
+  path: agent/packs/clear-message/skills/clear-message
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/clear-message/skills/clear-message
+    fixtures:
+    - agent/packs/clear-message/evals/checks.py
+    - agent/packs/clear-message/fixtures/adjective.expect
+    - agent/packs/clear-message/fixtures/adjective.md
+    - agent/packs/clear-message/fixtures/good.expect
+    - agent/packs/clear-message/fixtures/good.md
+- id: CAP-09
+  name: client-kickoff
+  kind: skill
+  path: agent/packs/client-kickoff/skills/client-kickoff
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/client-kickoff/skills/client-kickoff
+    fixtures:
+    - agent/packs/client-kickoff/evals/checks.py
+    - agent/packs/client-kickoff/fixtures/agenda-gap.expect
+    - agent/packs/client-kickoff/fixtures/agenda-gap.md
+    - agent/packs/client-kickoff/fixtures/good.expect
+    - agent/packs/client-kickoff/fixtures/good.md
+- id: CAP-10
+  name: consent-gated-instrumentation
+  kind: skill
+  path: agent/packs/consent-gated-instrumentation/skills/consent-gated-instrumentation
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/consent-gated-instrumentation/skills/consent-gated-instrumentation
+    fixtures:
+    - agent/packs/consent-gated-instrumentation/evals/checks.py
+    - agent/packs/consent-gated-instrumentation/fixtures/carried-no-review.expect
+    - agent/packs/consent-gated-instrumentation/fixtures/carried-no-review.md
+    - agent/packs/consent-gated-instrumentation/fixtures/cg0-no-change.expect
+    - agent/packs/consent-gated-instrumentation/fixtures/cg0-no-change.md
+- id: CAP-11
+  name: copy-five-pass
+  kind: skill
+  path: agent/packs/copy-five-pass/skills/copy-five-pass
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/copy-five-pass/skills/copy-five-pass
+    fixtures:
+    - agent/packs/copy-five-pass/evals/checks.py
+    - agent/packs/copy-five-pass/fixtures/clean-es.expect
+    - agent/packs/copy-five-pass/fixtures/clean-es.md
+    - agent/packs/copy-five-pass/fixtures/clean-internal.expect
+    - agent/packs/copy-five-pass/fixtures/clean-internal.md
+- id: CAP-12
+  name: discovery-interview
+  kind: skill
+  path: agent/packs/discovery-interview/skills/discovery-interview
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/discovery-interview/skills/discovery-interview
+    fixtures:
+    - agent/packs/discovery-interview/evals/checks.py
+    - agent/packs/discovery-interview/fixtures/di0-no-rounds.expect
+    - agent/packs/discovery-interview/fixtures/di0-no-rounds.md
+    - agent/packs/discovery-interview/fixtures/di2-bad-tag.expect
+    - agent/packs/discovery-interview/fixtures/di2-bad-tag.md
+- id: CAP-13
+  name: knowledge-edit-discipline
+  kind: skill
+  path: agent/packs/knowledge-edit-discipline/skills/knowledge-edit-discipline
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/knowledge-edit-discipline/skills/knowledge-edit-discipline
+    fixtures:
+    - agent/packs/knowledge-edit-discipline/evals/checks.py
+    - agent/packs/knowledge-edit-discipline/fixtures/failed-no-restore.expect
+    - agent/packs/knowledge-edit-discipline/fixtures/failed-no-restore.md
+    - agent/packs/knowledge-edit-discipline/fixtures/good.expect
+    - agent/packs/knowledge-edit-discipline/fixtures/good.md
+- id: CAP-14
+  name: live-number-answer
+  kind: skill
+  path: agent/packs/live-number-answer/skills/live-number-answer
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/live-number-answer/skills/live-number-answer
+    fixtures:
+    - agent/packs/live-number-answer/evals/checks.py
+    - agent/packs/live-number-answer/fixtures/good.expect
+    - agent/packs/live-number-answer/fixtures/good.md
+    - agent/packs/live-number-answer/fixtures/ln0-no-dataset.expect
+    - agent/packs/live-number-answer/fixtures/ln0-no-dataset.md
+- id: CAP-15
+  name: action-manifest
+  kind: skill
+  path: agent/packs/process-standardization/skills/action-manifest
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/process-standardization/skills/action-manifest
+    fixtures:
+    - agent/packs/process-standardization/evals/checks.py
+    - agent/packs/process-standardization/fixtures/full-method.expect
+    - agent/packs/process-standardization/fixtures/full-method.md
+    - agent/packs/process-standardization/fixtures/missing-guards.expect
+    - agent/packs/process-standardization/fixtures/missing-guards.md
+- id: CAP-16
+  name: cross-interview-synthesis
+  kind: skill
+  path: agent/packs/process-standardization/skills/cross-interview-synthesis
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/process-standardization/skills/cross-interview-synthesis
+    fixtures:
+    - agent/packs/process-standardization/evals/checks.py
+    - agent/packs/process-standardization/fixtures/full-method.expect
+    - agent/packs/process-standardization/fixtures/full-method.md
+    - agent/packs/process-standardization/fixtures/missing-guards.expect
+    - agent/packs/process-standardization/fixtures/missing-guards.md
+- id: CAP-17
+  name: interview-extraction
+  kind: skill
+  path: agent/packs/process-standardization/skills/interview-extraction
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/process-standardization/skills/interview-extraction
+    fixtures:
+    - agent/packs/process-standardization/evals/checks.py
+    - agent/packs/process-standardization/fixtures/full-method.expect
+    - agent/packs/process-standardization/fixtures/full-method.md
+    - agent/packs/process-standardization/fixtures/missing-guards.expect
+    - agent/packs/process-standardization/fixtures/missing-guards.md
+- id: CAP-18
+  name: interviewee-review-summary
+  kind: skill
+  path: agent/packs/process-standardization/skills/interviewee-review-summary
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/process-standardization/skills/interviewee-review-summary
+    fixtures:
+    - agent/packs/process-standardization/evals/checks.py
+    - agent/packs/process-standardization/fixtures/full-method.expect
+    - agent/packs/process-standardization/fixtures/full-method.md
+    - agent/packs/process-standardization/fixtures/missing-guards.expect
+    - agent/packs/process-standardization/fixtures/missing-guards.md
+- id: CAP-19
+  name: playbook-assembler
+  kind: skill
+  path: agent/packs/process-standardization/skills/playbook-assembler
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/process-standardization/skills/playbook-assembler
+    fixtures:
+    - agent/packs/process-standardization/evals/checks.py
+    - agent/packs/process-standardization/fixtures/full-method.expect
+    - agent/packs/process-standardization/fixtures/full-method.md
+    - agent/packs/process-standardization/fixtures/missing-guards.expect
+    - agent/packs/process-standardization/fixtures/missing-guards.md
+- id: CAP-20
+  name: process-standardization-audit
+  kind: skill
+  path: agent/packs/process-standardization/skills/process-standardization-audit
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/process-standardization/skills/process-standardization-audit
+    fixtures:
+    - agent/packs/process-standardization/evals/checks.py
+    - agent/packs/process-standardization/fixtures/full-method.expect
+    - agent/packs/process-standardization/fixtures/full-method.md
+    - agent/packs/process-standardization/fixtures/missing-guards.expect
+    - agent/packs/process-standardization/fixtures/missing-guards.md
+- id: CAP-21
+  name: process-standardization-bootstrap
+  kind: skill
+  path: agent/packs/process-standardization/skills/process-standardization-bootstrap
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/process-standardization/skills/process-standardization-bootstrap
+    fixtures:
+    - agent/packs/process-standardization/evals/checks.py
+    - agent/packs/process-standardization/fixtures/full-method.expect
+    - agent/packs/process-standardization/fixtures/full-method.md
+    - agent/packs/process-standardization/fixtures/missing-guards.expect
+    - agent/packs/process-standardization/fixtures/missing-guards.md
+- id: CAP-22
+  name: sop-drafter
+  kind: skill
+  path: agent/packs/process-standardization/skills/sop-drafter
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/process-standardization/skills/sop-drafter
+    fixtures:
+    - agent/packs/process-standardization/evals/checks.py
+    - agent/packs/process-standardization/fixtures/full-method.expect
+    - agent/packs/process-standardization/fixtures/full-method.md
+    - agent/packs/process-standardization/fixtures/missing-guards.expect
+    - agent/packs/process-standardization/fixtures/missing-guards.md
+- id: CAP-23
+  name: prospect-research
+  kind: skill
+  path: agent/packs/prospect-research/skills/prospect-research
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/prospect-research/skills/prospect-research
+    fixtures:
+    - agent/packs/prospect-research/evals/checks.py
+    - agent/packs/prospect-research/fixtures/empty-sections.expect
+    - agent/packs/prospect-research/fixtures/empty-sections.md
+    - agent/packs/prospect-research/fixtures/good.expect
+    - agent/packs/prospect-research/fixtures/good.md
+- id: CAP-24
+  name: research-intake
+  kind: skill
+  path: agent/packs/research-intake/skills/research-intake
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/research-intake/skills/research-intake
+    fixtures:
+    - agent/packs/research-intake/evals/checks.py
+    - agent/packs/research-intake/fixtures/contact-details.expect
+    - agent/packs/research-intake/fixtures/contact-details.md
+    - agent/packs/research-intake/fixtures/dangling-id.expect
+    - agent/packs/research-intake/fixtures/dangling-id.md
+- id: CAP-25
+  name: strategy-canvas
+  kind: skill
+  path: agent/packs/strategy-canvas/skills/strategy-canvas
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/strategy-canvas/skills/strategy-canvas
+    fixtures:
+    - agent/packs/strategy-canvas/evals/checks.py
+    - agent/packs/strategy-canvas/fixtures/approved-no-approver.expect
+    - agent/packs/strategy-canvas/fixtures/approved-no-approver.md
+    - agent/packs/strategy-canvas/fixtures/goal-no-result.expect
+    - agent/packs/strategy-canvas/fixtures/goal-no-result.md
+- id: CAP-26
+  name: verify-before-act
+  kind: skill
+  path: agent/packs/verify-before-act/skills/verify-before-act
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/packs/verify-before-act/skills/verify-before-act
+    fixtures:
+    - agent/packs/verify-before-act/evals/checks.py
+    - agent/packs/verify-before-act/fixtures/alarm-one-tool.expect
+    - agent/packs/verify-before-act/fixtures/alarm-one-tool.md
+    - agent/packs/verify-before-act/fixtures/change-in-investigation.expect
+    - agent/packs/verify-before-act/fixtures/change-in-investigation.md
+- id: CAP-27
+  name: add-blog-post
+  kind: skill
+  path: agent/skills/add-blog-post
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/skills/add-blog-post
+    fixtures:
+    - agent/evals/contract.md
+    - agent/evals/coverage_check.py
+    - agent/evals/run.py
+    - agent/evals/writing/synthetic_worker.py
+    - agent/evals/writing/test_claim_check.py
+- id: CAP-28
+  name: add-configurable-field
+  kind: skill
+  path: agent/skills/add-configurable-field
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/skills/add-configurable-field
+    fixtures:
+    - agent/evals/contract.md
+    - agent/evals/coverage_check.py
+    - agent/evals/run.py
+    - agent/evals/writing/synthetic_worker.py
+    - agent/evals/writing/test_claim_check.py
+- id: CAP-29
+  name: add-thesis
+  kind: skill
+  path: agent/skills/add-thesis
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/skills/add-thesis
+    fixtures:
+    - agent/evals/contract.md
+    - agent/evals/coverage_check.py
+    - agent/evals/run.py
+    - agent/evals/writing/synthetic_worker.py
+    - agent/evals/writing/test_claim_check.py
+- id: CAP-30
+  name: build-and-verify
+  kind: skill
+  path: agent/skills/build-and-verify
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/skills/build-and-verify
+    fixtures:
+    - agent/evals/contract.md
+    - agent/evals/coverage_check.py
+    - agent/evals/run.py
+    - agent/evals/writing/synthetic_worker.py
+    - agent/evals/writing/test_claim_check.py
+- id: CAP-31
+  name: edit-home-sections
+  kind: skill
+  path: agent/skills/edit-home-sections
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/skills/edit-home-sections
+    fixtures:
+    - agent/evals/contract.md
+    - agent/evals/coverage_check.py
+    - agent/evals/run.py
+    - agent/evals/writing/synthetic_worker.py
+    - agent/evals/writing/test_claim_check.py
+- id: CAP-32
+  name: edit-site-settings
+  kind: skill
+  path: agent/skills/edit-site-settings
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/skills/edit-site-settings
+    fixtures:
+    - agent/evals/contract.md
+    - agent/evals/coverage_check.py
+    - agent/evals/run.py
+    - agent/evals/writing/synthetic_worker.py
+    - agent/evals/writing/test_claim_check.py
+- id: CAP-33
+  name: pitch-website
+  kind: skill
+  path: agent/skills/pitch-website
+  depth: D2
+  mode: E3
+  evidence: 'seeded by foundry_check.py: 0 test(s), 5 fixture(s), 0 recorded run(s)'
+  next_gate: 'D3: a scenario fixture under evals/ and 2 recorded runs (proof.runs)'
+  proof:
+    paths:
+    - agent/skills/pitch-website
+    fixtures:
+    - agent/evals/contract.md
+    - agent/evals/coverage_check.py
+    - agent/evals/run.py
+    - agent/evals/writing/synthetic_worker.py
+    - agent/evals/writing/test_claim_check.py
